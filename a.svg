@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_圖層_1" data-name="圖層_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 321 619.5">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #231815;
+      }
+    </style>
+  </defs>
+  <rect id="A" class="st0" x="24.42" y="0" width="272" height="27" rx="13.5" ry="13.5"/>
+  <rect id="B" class="st0" x="-122.5" y="148.25" width="272" height="27" rx="13.5" ry="13.5" transform="translate(175.25 148.25) rotate(90)"/>
+  <rect id="C" class="st0" x="171.5" y="148.25" width="272" height="27" rx="13.5" ry="13.5" transform="translate(469.25 -145.75) rotate(90)"/>
+  <rect id="D" class="st0" x="24.42" y="296.25" width="272" height="27" rx="13.5" ry="13.5"/>
+  <rect id="E" class="st0" x="-122.5" y="443.16" width="272" height="27" rx="13.5" ry="13.5" transform="translate(470.16 443.16) rotate(90)"/>
+  <rect id="F" class="st0" x="171.5" y="443.16" width="272" height="27" rx="13.5" ry="13.5" transform="translate(764.16 149.16) rotate(90)"/>
+  <rect id="G" class="st0" x="24.42" y="592.5" width="272" height="27" rx="13.5" ry="13.5"/>
+  <circle class="st0" cx="160.42" cy="161.75" r="15.75"/>
+  <circle class="st0" cx="160.42" cy="456.66" r="15.75"/>
+</svg>
