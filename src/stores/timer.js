@@ -32,6 +32,8 @@ export const useTimerStore = defineStore('timer', () => {
 	const notify = (title, body) => {
 		const audio = new Audio(settings.selectedAlarm.file)
 		audio.play()
+		// 上傳的歌曲可能很長，最多播 30 秒
+		setTimeout(() => audio.pause(), 30_000)
 		show({ title, body })
 	}
 

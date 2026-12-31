@@ -11,7 +11,7 @@
 - **專注模式**：摩天輪倒數計時、今日任務（可直接勾選）、今日完成輪數；開始、暫停、重設、跳過
 - **休息模式**：花園茶亭場景；開始休息、返回專注（專注剩下的時間會保留）
 - **統計**：今日與累積輪數、最近 7 天、花園寶物（第 1、4、8 輪解鎖）
-- **設定**：鈴聲
+- **設定**：內建鈴聲 (皆為自行合成)，也可以上傳自己的鈴聲 (只存在瀏覽器裡)
 - 支援手機與電腦，手機的導覽列在底部；開啟「減少動態效果」時會關閉動畫
 
 ### 快速開始
@@ -90,7 +90,7 @@ npm run dev
 src/
 ├─ App.vue                 # 版面：導覽列 + router-view
 ├─ main.js                 # 進入點
-├─ assets/                 # 鈴聲音檔 alarm.mp3、yay.mp3，通知圖示 icon.png
+├─ assets/                 # 鈴聲音檔 *.wav，通知圖示 icon.png
 ├─ components/
 │  ├─ DigitNumber.vue      # 七段顯示器數字
 │  ├─ FairyScene.vue       # 花園場景、動畫與仙女彩蛋
@@ -513,6 +513,8 @@ const delFinishedItem = (itemId) => {
 ---
 
 ## 9. ✅ 鈴聲常數與設定頁
+
+> 本節是基本版示範，`alarm.mp3`、`yay.mp3` 因授權來源不明已從專案移除，實際使用的鈴聲請看 `src/constants/alarms.js`。
 
 ### 9-1 鈴聲清單：`src/constants/alarms.js`
 
