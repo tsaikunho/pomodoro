@@ -1,1 +1,0 @@
-import{E as e,Wt as t,_t as n}from"./index-DnOrRKTs.js";var r=new URL(`alarm-BgEXsNyQ.mp3`,import.meta.url).href,i=new URL(`yay-BvpvSbeL.mp3`,import.meta.url).href,a=[{id:1,name:`鬧鐘`,file:r},{id:2,name:`Yay`,file:i}],o=e(`settings`,()=>{let e=t(1);return{selectedAlarmId:e,selectedAlarm:n(()=>a.find(t=>t.id===e.value))}},{persist:{key:`pomodoro-settings`}});export{a as n,o as t};
