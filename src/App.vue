@@ -22,14 +22,19 @@
 		</v-app-bar>
 
 		<v-main class="garden-background">
-			<router-view />
+			<!-- 內頁和休息模式用同一個花園背景，固定在畫面上不跟著捲動 -->
+			<garden-scene v-if="!isScenePage" class="page-scene" />
 
-			<footer v-if="!isScenePage" class="credit">
-				<div>🌿 每一份專注，都是一顆成長的種子 🌿</div>
-				<a href="https://www.flaticon.com/free-icons/pomodoro-technique" title="pomodoro technique icons">
-					Pomodoro technique icons created by Magnific - Flaticon
-				</a>
-			</footer>
+			<div :class="{ 'inner-panel': !isScenePage }">
+				<router-view />
+
+				<footer v-if="!isScenePage" class="credit">
+					<div>🌿 每一份專注，都是一顆成長的種子 🌿</div>
+					<a href="https://www.flaticon.com/free-icons/pomodoro-technique" title="pomodoro technique icons">
+						Pomodoro technique icons created by Magnific - Flaticon
+					</a>
+				</footer>
+			</div>
 		</v-main>
 
 		<v-bottom-navigation v-if="smAndDown" bg-color="surface" color="primary" grow>
@@ -45,6 +50,7 @@
 import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useDisplay } from 'vuetify'
+import GardenScene from '@/components/GardenScene.vue'
 import { useListStore } from '@/stores/list'
 import { useTimeStore } from '@/stores/time'
 
@@ -122,6 +128,23 @@ body,
 	border-radius: 22px;
 	box-shadow: 0 8px 22px rgb(76 110 50 / 18%);
 	color: #2f5b1d;
+}
+
+.garden-background .page-scene {
+	position: fixed;
+	top: var(--v-layout-top);
+	height: calc(100dvh - var(--v-layout-top) - var(--v-layout-bottom));
+}
+
+.inner-panel {
+	position: relative;
+	width: calc(100% - 32px);
+	max-width: 760px;
+	margin: 16px auto;
+	background: rgb(255 251 235 / 90%);
+	border: 4px solid #fff;
+	border-radius: 28px;
+	box-shadow: 0 10px 30px rgb(76 110 50 / 22%);
 }
 
 /* 膠囊按鈕 */
