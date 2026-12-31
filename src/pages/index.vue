@@ -2,17 +2,22 @@
 	<v-container class="home">
 		<v-row>
 			<v-col cols="12">
-				<fairy-scene :celebrate="celebrating" :progress="progress" :scene="scene"></fairy-scene>
+				<fairy-scene
+					:celebrate="celebrating"
+					:progress="progress"
+					:scene="scene"
+					:completed-count="list.completedCount"
+				></fairy-scene>
 			</v-col>
 
 			<v-col class="d-flex justify-center" :class="{ hurry: isHurry }" cols="12">
-				<digit-number v-for="(text, idx) in timeLeftText" :key="idx" color="#FFD66B" :data="text"></digit-number>
+				<digit-number v-for="(text, idx) in timeLeftText" :key="idx" color="#477A4D" :data="text"></digit-number>
 			</v-col>
 
 			<v-col class="text-center" cols="12">
 				<h1>{{ title }}</h1>
 				<p class="story">{{ story }}</p>
-				<v-btn v-if="isEmpty" class="mt-2" color="secondary" prepend-icon="mdi-plus" to="/list" variant="outlined">
+				<v-btn v-if="isEmpty" class="mt-2" color="#477A4D" prepend-icon="mdi-plus" to="/list" variant="outlined">
 					新增事項
 				</v-btn>
 			</v-col>
@@ -76,7 +81,10 @@
 						<span>{{ list.completedCount >= treasure.count ? treasure.name : `第 ${treasure.count} 個` }}</span>
 					</div>
 				</div>
-				<p class="story">已完成 {{ list.completedCount }} 個番茄</p>
+				<p class="story">
+					🌷 花園已盛開 {{ Math.min(list.completedCount, 12) }} 朵花
+					<span>・累積完成 {{ list.completedCount }} 輪專注</span>
+				</p>
 			</v-col>
 		</v-row>
 	</v-container>
@@ -130,9 +138,7 @@ const title = computed(() => {
 const progress = computed(() => 1 - time.timeLeft / time.totalTime)
 
 // 專注的最後 10 秒，數字會跳動
-const isHurry = computed(
-	() => status.value === STATUS.COUNTING && !time.isBreakTime && time.timeLeft <= 10,
-)
+const isHurry = computed(() => status.value === STATUS.COUNTING && !time.isBreakTime && time.timeLeft <= 10)
 
 // 開始按鈕的星光，每按一次加 1
 const sparkleKey = ref(0)
@@ -281,7 +287,8 @@ h1 {
 
 .story {
 	margin: 0;
-	color: #cfc6f2;
+	color: #729274;
+	font-weight: 600;
 }
 
 .controls {
@@ -326,16 +333,15 @@ h1 {
 	flex-direction: column;
 	align-items: center;
 	min-width: 56px;
-	color: #8f86c4;
+	color: #a6bba0;
 	font-size: 14px;
 	transition: color 0.5s;
 }
 
 .treasure.owned {
-	color: #ffd66b;
-	filter: drop-shadow(0 0 6px rgb(255 214 107 / 50%));
+	color: #e5a83f;
+	filter: drop-shadow(0 0 6px rgb(244 201 93 / 50%));
 }
-
 .start {
 	position: relative;
 }

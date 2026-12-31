@@ -1,39 +1,41 @@
-/**
- * plugins/vuetify.js
- *
- * Framework documentation: https://vuetifyjs.com`
- */
-
-// Composables
 import { createVuetify } from 'vuetify'
 import { zhHant } from 'vuetify/locale'
-// Styles
+
 import '@mdi/font/css/materialdesignicons.css'
 import 'vuetify/styles'
 
-// https://vuetifyjs.com/en/introduction/why-vuetify/#feature-guides
 export default createVuetify({
-  theme: {
-    defaultTheme: 'fairyTale',
-    themes: {
-      // 童話夜晚配色
-      fairyTale: {
-        dark: true,
-        colors: {
-          background: '#1E1B4B',
-          surface: '#2A2663',
-          primary: '#E5484D',
-          secondary: '#FFD66B',
-          'on-background': '#FFF6E0',
-          'on-surface': '#FFF6E0',
-          'on-primary': '#FFFFFF',
-          'on-secondary': '#1E1B4B',
-        },
-      },
-    },
-  },
-  locale: {
-    locale: 'zhHant',
-    messages: { zhHant },
-  },
+	theme: {
+		defaultTheme: 'fantasyGarden',
+
+		themes: {
+			fantasyGarden: {
+				dark: false,
+
+				colors: {
+					background: '#F3F9EC',
+					surface: '#FFFFFF',
+
+					primary: '#65A96B',
+					secondary: '#F4C95D',
+					accent: '#F49A9A',
+
+					success: '#83BD78',
+					info: '#8CCBE8',
+					warning: '#F4C95D',
+					error: '#E98282',
+
+					'on-background': '#38533C',
+					'on-surface': '#38533C',
+					'on-primary': '#FFFFFF',
+					'on-secondary': '#594A24',
+				},
+			},
+		},
+	},
+
+	locale: {
+		locale: 'zhHant',
+		messages: { zhHant },
+	},
 })

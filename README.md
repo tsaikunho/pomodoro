@@ -1,9 +1,53 @@
-# 🍅 番茄鐘（Vue 3 + Vite + Vuetify + Pinia）製作教學
+# 🌼 Fantasy Garden 番茄鐘
+
+把番茄鐘變成一座童話花園：開始專注後，番茄會變成馬車駛向城堡；每完成一輪專注，花園就多開一朵花。
+
+🔗 **線上版**：<https://tsaikunho.github.io/pomodoro/>
+
+使用 Vue 3 + Vite + Vuetify + Pinia 製作，支援手機與電腦，也可以安裝成 App（PWA）。
+
+## 特色
+
+- **會說故事的倒數**：馬車在小路上的位置就是專注進度，城堡時鐘也會從 11 點走到 12 點
+- **四種場景**：尚未開始、專注、暫停（仙女打瞌睡）、休息（天空變成暖色、城堡亮燈）
+- **花園成長**：每完成一輪專注開一朵花，最多 12 朵；跳過的不算
+- **計時動畫**：專注最後 10 秒數字跳動，完成時放煙火
+- **按鈕互動**：按下「開始」冒出星光，按鈕有按壓與滑過效果
+- **手機友善**：導覽列在底部、數字隨螢幕縮放
+- **尊重系統設定**：開啟「減少動態效果」時會關閉動畫
+
+### 彩蛋
+
+| 彩蛋 | 觸發方式 |
+| --- | --- |
+| 🧚 仙女飛過天空 | 連點白雲上的粉紅花 5 下（每下間隔 1 秒內） |
+| 👠 玻璃鞋 | 完成第 1 輪專注 |
+| 🪄 魔杖 | 完成第 4 輪專注 |
+| 👑 皇冠 | 完成第 8 輪專注 |
+
+### 快速開始
+
+```bash
+npm install
+npm run dev
+```
+
+開發模式的專注是 5 秒、休息 3 秒，方便測試；正式版是 25 分鐘、5 分鐘。
+
+### 素材來源
+
+- 番茄鐘圖示：[Pomodoro technique icons created by Magnific - Flaticon](https://www.flaticon.com/free-icons/pomodoro-technique)
+- 場景、花朵與角色：以 SVG 繪製，程式在 `src/components/FairyScene.vue`
+
+---
+
+# 製作教學
 
 本文件依照**實際製作的先後順序**，一步一步說明如何完成一個番茄鐘網頁。
 
 - 標示 ✅ 的步驟：本資料夾已完成，可對照程式碼閱讀
 - 標示 🔧 的步驟：尚未完成，依照說明把程式碼加進去即可
+- 教學示範的是基本版，花園主題、動畫與彩蛋請直接看 `src/` 的程式碼，部分寫法會和教學不同
 
 ---
 
@@ -13,19 +57,19 @@
 1. [✅ 建立專案](#1--建立專案)
 2. [✅ 設定 Vuetify（語系、主題、驗證規則）](#2--設定-vuetify語系主題驗證規則)
 3. [✅ 路由與導覽列（File Router）](#3--路由與導覽列file-router)
-4. [🔧 每個頁面的標題（route meta）](#4--每個頁面的標題route-meta)
+4. [✅ 每個頁面的標題（route meta）](#4--每個頁面的標題route-meta)
 5. [✅ 事項 Store 基本版（新增）](#5--事項-store-基本版新增)
 6. [✅ 事項頁：新增事項與表單驗證](#6--事項頁新增事項與表單驗證)
 7. [✅ ListItem 元件：編輯與刪除接上 Store](#7--listitem-元件編輯與刪除接上-store)
-8. [🔧 已完成事項清單](#8--已完成事項清單)
+8. [✅ 已完成事項清單](#8--已完成事項清單)
 9. [✅ 鈴聲常數與設定頁](#9--鈴聲常數與設定頁)
 10. [🔧 桌面通知開關](#10--桌面通知開關)
-11. [🔧 時間設定（環境變數 .env）](#11--時間設定環境變數-env)
-12. [🔧 擴充事項 Store：倒數、休息、完成](#12--擴充事項-store倒數休息完成)
-13. [🔧 首頁：番茄鐘計時器](#13--首頁番茄鐘計時器)
-14. [🔧 切換頁面時保留計時狀態（keep-alive）](#14--切換頁面時保留計時狀態keep-alive)
-15. [🔧 資料保存（pinia-plugin-persistedstate）](#15--資料保存pinia-plugin-persistedstate)
-16. [🔧 打包與部署](#16--打包與部署)
+11. [✅ 時間設定（環境變數 .env）](#11--時間設定環境變數-env)
+12. [✅ 擴充事項 Store：倒數、休息、完成](#12--擴充事項-store倒數休息完成)
+13. [✅ 首頁：番茄鐘計時器](#13--首頁番茄鐘計時器)
+14. [✅ 切換頁面時保留計時狀態（keep-alive）](#14--切換頁面時保留計時狀態keep-alive)
+15. [✅ 資料保存（pinia-plugin-persistedstate）](#15--資料保存pinia-plugin-persistedstate)
+16. [✅ 打包與部署](#16--打包與部署)
 17. [完成檢查清單與常見問題](#17-完成檢查清單與常見問題)
 
 ---
@@ -38,7 +82,7 @@
 | --- | --- | --- |
 | 首頁 | `/` | 顯示目前事項、倒數時間，可開始、暫停、跳過；時間到會響鈴並自動進入休息 |
 | 事項 | `/list` | 新增、編輯、刪除未完成事項；檢視、刪除已完成事項 |
-| 設定 | `/settings` | 選擇與試聽鈴聲、開關桌面通知 |
+| 設定 | `/settings` | 選擇與試聽鈴聲 |
 
 ### 番茄鐘流程
 
@@ -57,22 +101,27 @@
 src/
 ├─ App.vue                 # 版面：導覽列 + router-view
 ├─ main.js                 # 進入點
-├─ assets/                 # 鈴聲音檔 alarm.mp3、yay.mp3
+├─ assets/                 # 鈴聲音檔 alarm.mp3、yay.mp3，通知圖示 icon.png
 ├─ components/
+│  ├─ DigitNumber.vue      # 七段顯示器數字
+│  ├─ FairyScene.vue       # 花園場景、動畫與仙女彩蛋
 │  └─ ListItem.vue         # 一列事項（顯示 / 編輯 / 刪除）
 ├─ constants/
-│  └─ alarms.js            # 鈴聲清單
+│  ├─ alarms.js            # 鈴聲清單
+│  └─ treasures.js         # 寶物彩蛋清單
 ├─ pages/                  # File Router：檔名就是路由
 │  ├─ index.vue            # /         番茄鐘
 │  ├─ list.vue             # /list     事項
 │  └─ settings.vue         # /settings 設定
 ├─ plugins/
 │  ├─ index.js             # 註冊 Vuetify、Pinia、Router
-│  └─ vuetify.js           # Vuetify 設定
+│  └─ vuetify.js           # Vuetify 設定、花園主題配色
 ├─ router/index.js         # 路由設定、頁面標題
 └─ stores/
-   ├─ list.js              # 事項與計時資料
-   └─ settings.js          # 設定資料
+   ├─ index.js             # 建立 Pinia、啟用資料保存
+   ├─ list.js              # 事項資料、完成輪數
+   ├─ settings.js          # 設定資料
+   └─ time.js              # 倒數時間、休息狀態
 ```
 
 ---
@@ -207,7 +256,7 @@ export default router
 
 ---
 
-## 4. 🔧 每個頁面的標題（route meta）
+## 4. ✅ 每個頁面的標題（route meta）
 
 `router.afterEach` 會讀取 `to.meta.title` 當作網頁標題。目前只有 `settings.vue` 有設定，其他頁面會顯示「番茄鐘 | undefined」。
 
@@ -423,7 +472,7 @@ list.editItem() / list.delItem()  （Pinia store 修改資料）
 
 ---
 
-## 8. 🔧 已完成事項清單
+## 8. ✅ 已完成事項清單
 
 ### 8-1 Store（`src/stores/list.js`）
 
@@ -559,7 +608,7 @@ const onNotifyChange = async (value) => {
 
 ---
 
-## 11. 🔧 時間設定（環境變數 .env）
+## 11. ✅ 時間設定（環境變數 .env）
 
 開發時如果每次都要等 25 分鐘很難測試，所以把時間放到環境變數，開發與正式版用不同數值。
 
@@ -583,7 +632,7 @@ VITE_TIME_BREAK=5
 
 ---
 
-## 12. 🔧 擴充事項 Store：倒數、休息、完成
+## 12. ✅ 擴充事項 Store：倒數、休息、完成
 
 把 `src/stores/list.js` 擴充成完整版本：
 
@@ -670,7 +719,7 @@ export const useListStore = defineStore('list', () => {
 
 ---
 
-## 13. 🔧 首頁：番茄鐘計時器
+## 13. ✅ 首頁：番茄鐘計時器
 
 把 `src/pages/index.vue` 改成：
 
@@ -804,7 +853,7 @@ meta:
 
 ---
 
-## 14. 🔧 切換頁面時保留計時狀態（keep-alive）
+## 14. ✅ 切換頁面時保留計時狀態（keep-alive）
 
 切換到「事項」頁再回首頁時，`index.vue` 會被重新建立，`status` 與 `timer` 都會重置，但舊的 `setInterval` 還在跑，造成計時異常。
 
@@ -822,7 +871,7 @@ meta:
 
 ---
 
-## 15. 🔧 資料保存（pinia-plugin-persistedstate）
+## 15. ✅ 資料保存（pinia-plugin-persistedstate）
 
 目前重新整理頁面，事項與設定都會消失。用外掛把 store 存到 localStorage。
 
@@ -884,7 +933,7 @@ export const useSettingsStore = defineStore('settings', () => {
 
 ---
 
-## 16. 🔧 打包與部署
+## 16. ✅ 打包與部署
 
 ### 16-1 設定相對路徑（`vite.config.mjs`）
 
@@ -909,13 +958,15 @@ npm run preview   # 在本機預覽打包結果
 
 ### 16-3 部署
 
-把 `dist/` 資料夾的內容上傳到任一靜態網站主機即可，例如 GitHub Pages：
+本專案使用 GitHub Actions 自動部署，設定在 `.github/workflows/deploy.yml`。推送到 `main` 後會自動打包，並把 `dist/` 放到 `gh-pages` 分支：
 
 ```bash
-npx gh-pages -d dist
+git push origin main
 ```
 
-> 📌 打包時使用 `.env` 的時間（25 分 / 5 分），開發時使用 `.env.development`（10 秒 / 5 秒）。
+第一次使用要到 GitHub 的 **Settings → Pages**，把來源設成 `gh-pages` 分支。
+
+> 📌 打包時使用 `.env.production` 的時間（25 分 / 5 分），開發時使用 `.env.development`（5 秒 / 3 秒）。
 
 ---
 
@@ -964,5 +1015,3 @@ npx gh-pages -d dist
 - Vue 3：<https://vuejs.org/>
 - Pinia：<https://pinia.vuejs.org/>
 - pinia-plugin-persistedstate：<https://prazdevs.github.io/pinia-plugin-persistedstate/>
-#   p o m o d o r o  
- 
