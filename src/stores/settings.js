@@ -10,7 +10,7 @@ export const useSettingsStore = defineStore(
 
 		// 動態取得使用者選擇的鈴聲
 		const selectedAlarm = computed(() => {
-			return ALARMS.find((alarm) => alarm.id === selectedAlarmId.value)
+			return ALARMS.find((alarm) => alarm.id === selectedAlarmId.value) ?? ALARMS[0]
 		})
 
 		return {
