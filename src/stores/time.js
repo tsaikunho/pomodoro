@@ -9,9 +9,20 @@ export const useTimeStore = defineStore(
 
 		const timeLeft = ref(TIME)
 		const isBreakTime = ref(false)
+		// 進入休息前，專注還剩下的秒數
+		const savedFocusLeft = ref(TIME)
 
 		// 目前階段的總秒數，用來計算進度
 		const totalTime = computed(() => (isBreakTime.value ? TIME_BREAK : TIME))
+
+		// 倒數時間文字
+		const timeText = computed(() => {
+			const m = Math.floor(timeLeft.value / 60)
+				.toString()
+				.padStart(2, '0')
+			const s = (timeLeft.value % 60).toString().padStart(2, '0')
+			return m + ':' + s
+		})
 
 		// 用傳入的結束時間重新計算剩餘秒數
 		const updateTimeLeft = (endTime) => {
@@ -25,17 +36,31 @@ export const useTimeStore = defineStore(
 			timeLeft.value = totalTime.value
 		}
 
-		const toggleBreak = () => {
-			isBreakTime.value = !isBreakTime.value
+		const startBreakPhase = () => {
+			if (isBreakTime.value) return
+			savedFocusLeft.value = timeLeft.value || TIME
+			isBreakTime.value = true
+			timeLeft.value = TIME_BREAK
+		}
+
+		const endBreakPhase = () => {
+			if (!isBreakTime.value) return
+			isBreakTime.value = false
+			timeLeft.value = savedFocusLeft.value || TIME
 		}
 
 		return {
+			TIME,
+			TIME_BREAK,
 			timeLeft,
 			isBreakTime,
+			savedFocusLeft,
 			totalTime,
+			timeText,
 			updateTimeLeft,
 			resetTimeLeft,
-			toggleBreak,
+			startBreakPhase,
+			endBreakPhase,
 		}
 	},
 	{

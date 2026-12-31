@@ -16,7 +16,7 @@ export default createVuetify({
 					background: '#F3F9EC',
 					surface: '#FFFFFF',
 
-					primary: '#65A96B',
+					primary: '#478C2D',
 					secondary: '#F4C95D',
 					accent: '#F49A9A',
 
