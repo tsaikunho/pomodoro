@@ -2,7 +2,8 @@
   <svg
     data-name="圖層_1"
     version="1.1"
-    viewBox="0 0 352.99 659.31"
+    :class="{ colon: data === ':' }"
+    :viewBox="data === ':' ? '110 0 100 659.31' : '0 0 352.99 659.31'"
     xmlns="http://www.w3.org/2000/svg"
   >
   
@@ -28,9 +29,16 @@ defineProps({
 
 <style scoped>
 svg {
-  width: 100px;
-  height: 150px;
-  filter: drop-shadow(0px 0px 5px yellow);
+  /* 隨螢幕寬度縮放，手機不會超出畫面 */
+  width: clamp(44px, 14vw, 72px);
+  aspect-ratio: 352.99 / 659.31;
+  filter: drop-shadow(0 0 6px rgb(255 214 107 / 60%));
+}
+
+/* 冒號比較窄，高度和數字相同 */
+.colon {
+  width: calc(clamp(44px, 14vw, 72px) * 100 / 352.99);
+  aspect-ratio: 100 / 659.31;
 }
 
 rect,

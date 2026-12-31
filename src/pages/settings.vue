@@ -21,7 +21,13 @@
                 <td>{{ alarm.name }}</td>
 
                 <td>
-                  <audio controls :src="alarm.file"></audio>
+                  <v-btn
+                    :aria-label="playingId === alarm.id ? '停止' : '試聽'"
+                    color="secondary"
+                    :icon="playingId === alarm.id ? 'mdi-stop' : 'mdi-play'"
+                    variant="text"
+                    @click="togglePlay(alarm)"
+                  ></v-btn>
                 </td>
 
                 <td>
@@ -37,10 +43,36 @@
 </template>
 
 <script setup>
+import { onUnmounted, ref } from 'vue'
 import { ALARMS } from '@/constants/alarms'
 import { useSettingsStore } from '@/stores/settings'
 
 const settings = useSettingsStore()
+
+// 試聽中的鈴聲 id，0 代表沒有播放
+const playingId = ref(0)
+const audio = new Audio()
+audio.addEventListener('ended', () => {
+  playingId.value = 0
+})
+
+const stop = () => {
+  audio.pause()
+  playingId.value = 0
+}
+
+const togglePlay = (alarm) => {
+  if (playingId.value === alarm.id) {
+    stop()
+    return
+  }
+  audio.src = alarm.file
+  audio.play()
+  playingId.value = alarm.id
+}
+
+// 離開頁面時停止播放
+onUnmounted(stop)
 </script>
 
 <route lang="yaml">

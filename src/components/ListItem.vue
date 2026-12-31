@@ -16,13 +16,13 @@
 
     <td>
       <template v-if="edit">
-        <v-btn icon="mdi-undo" @click="cancelEdit"></v-btn>
-        <v-btn icon="mdi-check" @click="submitEdit"></v-btn>
+        <v-btn icon="mdi-undo" variant="text" @click="cancelEdit"></v-btn>
+        <v-btn icon="mdi-check" variant="text" @click="submitEdit"></v-btn>
       </template>
 
       <template v-else>
-        <v-btn icon="mdi-pencil" @click="startEdit"></v-btn>
-        <v-btn icon="mdi-delete" @click="emit('delete')"></v-btn>
+        <v-btn icon="mdi-pencil" variant="text" @click="startEdit"></v-btn>
+        <v-btn icon="mdi-delete" variant="text" @click="emit('delete')"></v-btn>
       </template>
     </td>
   </tr>

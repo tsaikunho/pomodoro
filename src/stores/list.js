@@ -12,6 +12,8 @@ export const useListStore = defineStore(
 		const currentItem = ref('')
 		// 已完成事項
 		const finishedItems = ref([])
+		// 真正倒數完成的番茄數，跳過的不算
+		const completedCount = ref(0)
 
 		const addItem = (text) => {
 			items.value.push({
@@ -51,6 +53,10 @@ export const useListStore = defineStore(
 			})
 		}
 
+		const addCompletedCount = () => {
+			completedCount.value++
+		}
+
 		const clearCurrentItem = () => {
 			currentItem.value = ''
 		}
@@ -60,6 +66,7 @@ export const useListStore = defineStore(
 			id,
 			currentItem,
 			finishedItems,
+			completedCount,
 			addItem,
 			editItem,
 			delItem,
@@ -67,6 +74,7 @@ export const useListStore = defineStore(
 			startNextItem,
 			startBreak,
 			finishCurrentItem,
+			addCompletedCount,
 			clearCurrentItem,
 		}
 	},

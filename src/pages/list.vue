@@ -62,7 +62,7 @@
 							<td>{{ item.text }}</td>
 
 							<td>
-								<v-btn icon="mdi-delete" @click="list.delFinishedItem(item.id)"></v-btn>
+								<v-btn icon="mdi-delete" variant="text" @click="list.delFinishedItem(item.id)"></v-btn>
 							</td>
 						</tr>
 
